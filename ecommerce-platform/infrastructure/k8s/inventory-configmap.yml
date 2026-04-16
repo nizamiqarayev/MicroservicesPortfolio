@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: inventory-config
+  namespace: ecommerce
+data:
+  database.url: "jdbc:postgresql://postgres:5432/inventory_db"
+  log.level: "INFO"
+  server.port: "8083"
+  kafka.bootstrap.servers: "kafka:9092"
+  kafka.topic.order-created: "order-created"
+  kafka.topic.order-confirmed: "order-confirmed"
+  kafka.topic.order-cancelled: "order-cancelled"
+  app.inventory.low-stock-threshold: "10"
+  management.endpoints.web.exposure.include: "health,info,metrics,prometheus"

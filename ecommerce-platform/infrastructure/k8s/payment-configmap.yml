@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: payment-config
+  namespace: ecommerce
+data:
+  database.url: "jdbc:postgresql://postgres:5432/payment_db"
+  log.level: "INFO"
+  server.port: "8084"
+  kafka.bootstrap.servers: "kafka:9092"
+  kafka.topic.order-confirmed: "order-confirmed"
+  kafka.topic.order-cancelled: "order-cancelled"
+  kafka.topic.payment-completed: "payment-completed"
+  kafka.topic.payment-failed: "payment-failed"
+  kafka.topic.refund-processed: "refund-processed"
+  management.endpoints.web.exposure.include: "health,info,metrics,prometheus"
